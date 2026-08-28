@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FootSim - Historical Football Market Simulation</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Background decorations for premium glow effects -->
+  <div class="glow-bg-1"></div>
+  <div class="glow-bg-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-accent">Foot</span>Sim
+        <span class="logo-sub">Historical Simulation</span>
+      </div>
+      <div id="timeline-container" class="timeline-container hidden">
+        <div class="timeline-track">
+          <div id="timeline-progress" class="timeline-progress"></div>
+          <div class="timeline-steps" id="timeline-steps">
+            <!-- Dynamically populated steps: 2016/17 to 2025/26 -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="app-main">
+
+      <!-- View 1: Game Setup -->
+      <section id="view-setup" class="view-section">
+        <div class="glass-panel setup-panel">
+          <h1>Historical Football Market Simulation</h1>
+          <p class="subtitle">Scout breakout stars, manage your budget, and build the ultimate €300M football empire across 10 historic seasons (2016 - 2026).</p>
+          
+          <div class="setup-mode-info">
+            <h3>Local Multiplayer (3-Player Hotseat)</h3>
+            <p>Pass the screen between managers to draft in secret. budgets will be distributed randomly via a Spin Wheel.</p>
+          </div>
+
+          <form id="setup-form" class="setup-form">
+            <div class="input-group">
+              <label for="player1-name">Manager 1 Name</label>
+              <input type="text" id="player1-name" value="Sporting Director A" required maxlength="25">
+            </div>
+            <div class="input-group">
+              <label for="player2-name">Manager 2 Name</label>
+              <input type="text" id="player2-name" value="Sporting Director B" required maxlength="25">
+            </div>
+            <div class="input-group">
+              <label for="player3-name">Manager 3 Name</label>
+              <input type="text" id="player3-name" value="Sporting Director C" required maxlength="25">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">Distribute Budget & Begin</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- View 2: Main Dashboard (Shared HUD + Draft / Transfer Phases) -->
+      <section id="view-dashboard" class="view-section hidden">
+        
+        <!-- Manager Standing/HUD Panel -->
+        <div class="dashboard-hud">
+          <div class="manager-hud-card" id="hud-p1" data-player="0">
+            <div class="hud-header">
+              <span class="hud-rank">#1</span>
+              <span class="hud-name" id="hud-name-p1">Player 1</span>
+            </div>
+            <div class="hud-metrics">
+              <div class="hud-metric">
+                <span class="label">Liquid Cash</span>
+                <span class="value accent-cash" id="hud-cash-p1">€0M</span>
+              </div>
+              <div class="hud-metric">
+                <span class="label">Squad Value</span>
+                <span class="value accent-squad" id="hud-squad-p1">€0M</span>
+              </div>
+              <div class="hud-metric highlight">
+                <span class="label">Total Net Worth</span>
+                <span class="value accent-worth" id="hud-worth-p1">€0M</span>
+              </div>
+            </div>
+            <div class="hud-squad-grid" id="hud-squad-grid-p1">
+              <!-- Indicators for filled squad positions -->
+            </div>
+          </div>
+
+          <div class="manager-hud-card" id="hud-p2" data-player="1">
+            <div class="hud-header">
+              <span class="hud-rank">#2</span>
+              <span class="hud-name" id="hud-name-p2">Player 2</span>
+            </div>
+            <div class="hud-metrics">
+              <div class="hud-metric">
+                <span class="label">Liquid Cash</span>
+                <span class="value accent-cash" id="hud-cash-p2">€0M</span>
+              </div>
+              <div class="hud-metric">
+                <span class="label">Squad Value</span>
+                <span class="value accent-squad" id="hud-squad-p2">€0M</span>
+              </div>
+              <div class="hud-metric highlight">
+                <span class="label">Total Net Worth</span>
+                <span class="value accent-worth" id="hud-worth-p2">€0M</span>
+              </div>
+            </div>
+            <div class="hud-squad-grid" id="hud-squad-grid-p2">
+              <!-- Indicators -->
+            </div>
+          </div>
+
+          <div class="manager-hud-card" id="hud-p3" data-player="2">
+            <div class="hud-header">
+              <span class="hud-rank">#3</span>
+              <span class="hud-name" id="hud-name-p3">Player 3</span>
+            </div>
+            <div class="hud-metrics">
+              <div class="hud-metric">
+                <span class="label">Liquid Cash</span>
+                <span class="value accent-cash" id="hud-cash-p3">€0M</span>
+              </div>
+              <div class="hud-metric">
+                <span class="label">Squad Value</span>
+                <span class="value accent-squad" id="hud-squad-p3">€0M</span>
+              </div>
+              <div class="hud-metric highlight">
+                <span class="label">Total Net Worth</span>
+                <span class="value accent-worth" id="hud-worth-p3">€0M</span>
+              </div>
+            </div>
+            <div class="hud-squad-grid" id="hud-squad-grid-p3">
+              <!-- Indicators -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase Info Banner -->
+        <div class="phase-banner glass-panel">
+          <div class="phase-info">
+            <span class="badge" id="info-season">2016/17</span>
+            <span class="badge badge-accent" id="info-position">ST</span>
+            <span class="phase-description" id="info-description">Scouting Phase - Draft Board Open</span>
+          </div>
+          <div class="phase-actions">
+            <!-- Contextual action button -->
+            <button id="btn-next-phase" class="btn btn-secondary hidden">Advance to Transfer Window</button>
+          </div>
+        </div>
+
+        <!-- Play Screen Workspace -->
+        <div class="workspace-area">
+          
+          <!-- Phase: Scouting Board -->
+          <div id="view-workspace-draft" class="workspace-view">
+            <div class="draft-turn-indicator">
+              <h2>Active Drafter: <span id="draft-active-player-name" class="accent-worth">Player 1</span></h2>
+              <p>Choose one mystery player from the scouting board. The card will be locked to your roster.</p>
+              <div class="draft-order-list" id="draft-order-list">
+                <!-- Shows current pick rotation order -->
+              </div>
+            </div>
+
+            <!-- Scouting board grid of 5 cards -->
+            <div class="scouting-board" id="scouting-board">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Phase: Transfer Window & Portfolio -->
+          <div id="view-workspace-transfer" class="workspace-view hidden">
+            <div class="transfer-header">
+              <h2>Shared Transfer Window</h2>
+              <p>All managers review and execute trades simultaneously on this screen. Choose to <strong>Hold</strong> active squad players or <strong>Reveal & Sell</strong> them to liquidate them back to the market for their current valuation.</p>
+            </div>
+
+            <!-- 3 columns displayed side-by-side, one for each player -->
+            <div class="transfer-columns-container" id="transfer-columns-container">
+              <!-- Dynamically populated via JS -->
+            </div>
+
+            <div class="transfer-done-container">
+              <button id="btn-transfer-done" class="btn btn-primary btn-large">Advance to Next Season</button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- View 3: Leaderboard & Victory Screen -->
+      <section id="view-victory" class="view-section hidden">
+        <div class="glass-panel victory-panel">
+          <div class="victory-header">
+            <span class="trophy-icon">🏆</span>
+            <h1>Final Ranks & Net Worth</h1>
+            <p>All squad contracts have been liquidated at their final 2025/26 valuations. Here are the results of the 10-year market simulation.</p>
+          </div>
+
+          <!-- 3D/Glowing Podium -->
+          <div class="podium-container" id="podium-container">
+            <!-- Dynamically populated podium cards -->
+          </div>
+
+          <!-- Final Ranks Table -->
+          <div class="victory-details-container">
+            <h2>Financial Ledger</h2>
+            <div class="ledger-table-wrapper">
+              <table class="ledger-table" id="victory-ledger-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Sporting Director</th>
+                    <th>Liquid Cash</th>
+                    <th>Final Squad Value</th>
+                    <th>Total Net Worth</th>
+                    <th>Total Transactions</th>
+                    <th>Highest ROI Player</th>
+                  </tr>
+                </thead>
+                <tbody id="victory-ledger-body">
+                  <!-- JS populated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- All Revealed Players Grid (End of Game Fun Review) -->
+          <div class="final-reveal-section">
+            <h2>The Big Reveal: Every Club's Roster</h2>
+            <div class="squads-reveal-grid" id="squads-reveal-grid">
+              <!-- Shows final rosters for Player 1, 2, 3 side-by-side with true identities -->
+            </div>
+          </div>
+
+          <div class="victory-actions">
+            <button id="btn-restart" class="btn btn-primary btn-large">Start New Simulation</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pass Screen Security Overlay -->
+    <div id="pass-screen-overlay" class="pass-screen-overlay hidden">
+      <div class="pass-card glass-panel">
+        <div class="pass-avatar">👤</div>
+        <h2>Pass Screen to</h2>
+        <h1 id="pass-player-name" class="accent-worth">Player Name</h1>
+        <p class="pass-instruction">To preserve drafting secrecy, make sure only <span id="pass-player-name-span">Player Name</span> can see the screen.</p>
+        <button id="btn-reveal-screen" class="btn btn-primary btn-large">I am Ready - Reveal Screen</button>
+      </div>
+    </div>
+
+    <!-- Budget Spin Wheel Overlay -->
+    <div id="budget-spin-overlay" class="pass-screen-overlay hidden">
+      <div class="pass-card glass-panel spin-card">
+        <h2>Capital Distribution</h2>
+        <h1>Spin the Budget Wheel</h1>
+        <p class="pass-instruction">The €300M initial bankroll will be split between the 3 managers (each guaranteed &gt;€75M).</p>
+        
+        <!-- SVG Spin Wheel -->
+        <div class="wheel-outer">
+          <div class="wheel-pointer">▼</div>
+          <div class="wheel-inner" id="wheel-inner">
+            <svg class="spin-svg" viewBox="0 0 200 200">
+              <!-- Sector 1: Manager 1 (Cyan) -->
+              <path d="M100,100 L100,10 A90,90 0 0,1 177.94,145 Z" fill="var(--accent-blue)" />
+              <!-- Sector 2: Manager 2 (Purple) -->
+              <path d="M100,100 L177.94,145 A90,90 0 0,1 22.06,145 Z" fill="var(--accent-purple)" />
+              <!-- Sector 3: Manager 3 (Green) -->
+              <path d="M100,100 L22.06,145 A90,90 0 0,1 100,10 Z" fill="var(--accent-green)" />
+              <circle cx="100" cy="100" r="15" fill="#131b2e" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Spin Results and Action Button -->
+        <div class="spin-results" id="spin-results">
+          <!-- Dynamically filled with player budgets -->
+        </div>
+
+        <button id="btn-spin-wheel" class="btn btn-primary btn-large">SPIN WHEEL</button>
+        <button id="btn-spin-continue" class="btn btn-secondary btn-large hidden">Enter Draft Room</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
